@@ -147,7 +147,7 @@ It has two finishes. **Glass** is the approved cloudy forest glass. **Matt** is 
 no sheen, only a faint light where the pointer is: the colour is the person's own [mark](#marks),
 and without one the card is paper with ink on it. Under the DID, a wallet's address reads the
 same way, in fours. `onOpen` makes the card itself open the person's profile. The name uses `text-h2`, matching a section heading (24/32),
-and the name, address text and DID share a leading edge. The address sits in a pill drawn as an edge only, with no fill, so the pill reaching past that edge reads as intended. The app supplies identity and profile
+and the name, address text and DID share a leading edge. The address sits in a pill drawn as an edge only, with no fill, so the pill reaching past that edge reads as intended. That shared edge sits 12px inside the card's padding, picture included, so the pill's own edge lands on the padding. The app supplies identity and profile
 props and handles the workspace action; this component never fetches account data.
 
 ## Rules
