@@ -38,7 +38,27 @@ Light by default. `data-theme="dark"` or `"system"` on `<html>`, or on any eleme
 
 - **Two signal colours, the same in both schemes.** The light green and the red read identically on light and dark, so their meaning never shifts.
 - **Forest is the primary action.** At most one filled primary action per view; never decoration.
-- **No other hues.** Tailwind's palette names used by vendored components are folded onto these: red and rose are `--ohm-red`, emerald and green are `--ohm-green-light`, blue and amber are ink.
+- **No other hues in the interface.** Tailwind's palette names used by vendored components are folded onto these: red and rose are `--ohm-red`, emerald and green are `--ohm-green-light`, blue and amber are ink.
+
+### Marks
+
+The one exception, and it is not the interface's: the colours a person marks their own things with. A channel's dot and the person's identity card wear a mark; nothing ohm says or offers ever does.
+
+| Token | Value | Name |
+| --- | --- | --- |
+| `--ohm-mark-navy` | #0409a6 | Navy |
+| `--ohm-mark-petrol` | #0f5a66 | Petrol |
+| `--ohm-mark-forest` | #1e4d3b | Forest |
+| `--ohm-mark-ochre` | #8f6418 | Ochre |
+| `--ohm-mark-clay` | #a4502f | Clay |
+| `--ohm-mark-burgundy` | #6e1b2d | Burgundy |
+| `--ohm-mark-plum` | #4b2a4f | Plum |
+| `--ohm-mark-ink` | #17171c | Ink |
+
+- **Eight, and no more.** Deep and a little muted, built out from navy: two cool neighbours, two warm opposites, one warm accent and two near-neutrals. They sit together on paper and none shouts.
+- **The same in both schemes**, and each carries paper-light text at AA, so a mark can be a card's whole colour.
+- **Filled or edge.** `Mark` draws a dot filled with a mark, or as an edge of it only; with no mark it is a faint ring. Apps keep a mark as `burgundy` or `burgundy:edge`.
+- **Never a signal.** A mark means only "this is mine, and I chose it". State is still forest, light green and red.
 
 ## Shape
 
@@ -122,8 +142,11 @@ The signature look for everything ohm puts out into the world rather than into t
 
 A reusable identity object, independent of onboarding state. Its fixed default footprint is
 376 × 282 (4:3); it never grows to fill a parent. Below that width it fits the available space
-and keeps the ratio. The approved cloudy forest glass, large avatar and bounded pointer tilt
-stay the same in both themes. The name uses `text-h2`, matching a section heading (24/32),
+and keeps the ratio. The large avatar and bounded pointer tilt stay the same in both themes.
+It has two finishes. **Glass** is the approved cloudy forest glass. **Matt** is flat colour with
+no sheen, only a faint light where the pointer is: the colour is the person's own [mark](#marks),
+and without one the card is paper with ink on it. Under the DID, a wallet's address reads the
+same way, in fours. `onOpen` makes the card itself open the person's profile. The name uses `text-h2`, matching a section heading (24/32),
 and the name, address text and DID share a leading edge. The app supplies identity and profile
 props and handles the workspace action; this component never fetches account data.
 

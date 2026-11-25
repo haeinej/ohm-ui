@@ -393,7 +393,7 @@
       "name": "identity-card",
       "type": "registry:ui",
       "title": "Identity Card",
-      "description": "A fixed 376 by 282 identity object: cloudy forest glass, avatar, section-size name, home address, DID and bounded pointer tilt. Data and actions supplied by the app.",
+      "description": "A fixed 376 by 282 identity object: avatar, section-size name, home address, DID, wallet and bounded pointer tilt, in cloudy forest glass or matt in the person's own mark. Data and actions supplied by the app.",
       "dependencies": [
         "lucide-react"
       ],
@@ -493,6 +493,21 @@
       "files": [
         {
           "path": "registry/ohm/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mark",
+      "type": "registry:ui",
+      "title": "Mark",
+      "description": "The dot a person marks their own things with: one of eight mark colours, filled or as an edge, or a faint ring for none. MARKS and readMark for apps that keep one.",
+      "registryDependencies": [
+        "@ohm/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ohm/ui/mark.tsx",
           "type": "registry:ui"
         }
       ]
