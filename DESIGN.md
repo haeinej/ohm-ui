@@ -38,7 +38,27 @@ Light by default. `data-theme="dark"` or `"system"` on `<html>`, or on any eleme
 
 - **Two signal colours, the same in both schemes.** The light green and the red read identically on light and dark, so their meaning never shifts.
 - **Forest is the primary action.** At most one filled primary action per view; never decoration.
-- **No other hues.** Tailwind's palette names used by vendored components are folded onto these: red and rose are `--ohm-red`, emerald and green are `--ohm-green-light`, blue and amber are ink.
+- **No other hues in the interface.** Tailwind's palette names used by vendored components are folded onto these: red and rose are `--ohm-red`, emerald and green are `--ohm-green-light`, blue and amber are ink.
+
+### Marks
+
+The one exception, and it is not the interface's: the colours a person marks their own things with. A channel's dot and the person's identity card wear a mark; nothing ohm says or offers ever does.
+
+| Token | Value | Name |
+| --- | --- | --- |
+| `--ohm-mark-navy` | #0409a6 | Navy |
+| `--ohm-mark-petrol` | #0f5a66 | Petrol |
+| `--ohm-mark-forest` | #1e4d3b | Forest |
+| `--ohm-mark-ochre` | #8f6418 | Ochre |
+| `--ohm-mark-clay` | #a4502f | Clay |
+| `--ohm-mark-burgundy` | #6e1b2d | Burgundy |
+| `--ohm-mark-plum` | #4b2a4f | Plum |
+| `--ohm-mark-ink` | #17171c | Ink |
+
+- **Eight, and no more.** Deep and a little muted, built out from navy: two cool neighbours, two warm opposites, one warm accent and two near-neutrals. They sit together on paper and none shouts.
+- **The same in both schemes**, and each carries paper-light text at AA, so a mark can be a card's whole colour.
+- **Filled or edge.** `Mark` draws a dot filled with a mark, or as an edge of it only; with no mark it is a faint ring. Apps keep a mark as `burgundy` or `burgundy:edge`.
+- **Never a signal.** A mark means only "this is mine, and I chose it". State is still forest, light green and red.
 
 ## Shape
 
@@ -91,6 +111,8 @@ Corners grow with the surface. Tailwind's `rounded-*` scale is mapped onto these
 | `--ohm-duration-close` | 160ms | Closing |
 | `--ohm-ease-out` | cubic-bezier(.23, 1, .32, 1) | Most motion |
 | `--ohm-press-scale` | .97 | How far a pressed control settles |
+| `--ohm-duration-rise` | 520ms | An object arriving: the identity card as it is being made |
+| `--ohm-duration-sweep` | 900ms | Light passing once across the identity card when something on it changes |
 
 A press eases into a slight scale; nothing jumps. Reduced motion shortens every duration to nothing.
 
@@ -117,6 +139,26 @@ The signature look for everything ohm puts out into the world rather than into t
 - **Tones:** `day` by default, `dusk` for a second series; never mixed in one set. **Ratios:** wide 1200 × 630 (share card), square, portrait 4:5, story 9:16.
 - **Type:** titles in Coconat; mark, number, dek and byline in small Helvetica Neue 500; labels in spaced Coconat capitals. No logos, icons or other hues.
 - Everything scales with the cover's width, so export from the page at full size, never by scaling a smaller one.
+
+## Identity card
+
+A reusable identity object, independent of onboarding state. Its fixed default footprint is
+376 × 282 (4:3); it never grows to fill a parent. Below that width it fits the available space
+and keeps the ratio. The large avatar and bounded pointer tilt stay the same in both themes.
+Its corners are rounder than a sheet's (`--ohm-identity-radius`) and its edge is soft (`--ohm-identity-edge`): a faint light along the top, a faint shade along the bottom, so it reads as a wrapped card rather than a cut one.
+It has two finishes. **Glass** is the approved cloudy forest glass. **Matt** is flat colour with
+no sheen, only a faint light where the pointer is: the colour is the person's own [mark](#marks),
+and without one the card is paper with ink on it. Under the DID, a wallet's address reads the
+same way, in fours. `onOpen` makes the card itself open the person's profile. The name uses `text-h2`, matching a section heading (24/32),
+and the name, address text and DID share a leading edge. The address sits in a pill drawn as an edge only, with no fill, so the pill reaching past that edge reads as intended. That shared edge sits 12px inside the card's padding, picture included, so the pill's own edge lands on the padding. The app supplies identity and profile
+props and handles the workspace action; this component never fetches account data.
+
+**While someone makes their card** (onboarding), three options turn it from a record into something being built, and each leaves the other uses of the card as they are:
+
+- `handle` is the person's `@handle` as a plain line under the name, in the muted ink, with no pill and no arrow. The name and the handle are two things.
+- `onPickPhoto` makes the picture a button. Without a photo it shows a plus where the initial would be: the photo is added on the card, in its place.
+- `image` (matt finish) puts the person's own picture behind the card instead of a colour: it covers the card, a soft shade rises from the bottom edge so the name stays readable, and the words take the paper-light ink, as on a mark.
+- `building` gives the card motion: it rises a little and settles as it arrives (`--ohm-duration-rise`); a soft band of light crosses it once (`--ohm-duration-sweep`) whenever `changeKey` changes, as the name, handle, photo or colour change; a new photo eases in; the colour fades from one mark to the next. No other movement. Reduced motion keeps the card still.
 
 ## Rules
 
