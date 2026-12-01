@@ -111,6 +111,8 @@ Corners grow with the surface. Tailwind's `rounded-*` scale is mapped onto these
 | `--ohm-duration-close` | 160ms | Closing |
 | `--ohm-ease-out` | cubic-bezier(.23, 1, .32, 1) | Most motion |
 | `--ohm-press-scale` | .97 | How far a pressed control settles |
+| `--ohm-duration-rise` | 520ms | An object arriving: the identity card as it is being made |
+| `--ohm-duration-sweep` | 900ms | Light passing once across the identity card when something on it changes |
 
 A press eases into a slight scale; nothing jumps. Reduced motion shortens every duration to nothing.
 
@@ -149,6 +151,12 @@ and without one the card is paper with ink on it. Under the DID, a wallet's addr
 same way, in fours. `onOpen` makes the card itself open the person's profile. The name uses `text-h2`, matching a section heading (24/32),
 and the name, address text and DID share a leading edge. The address sits in a pill drawn as an edge only, with no fill, so the pill reaching past that edge reads as intended. That shared edge sits 12px inside the card's padding, picture included, so the pill's own edge lands on the padding. The app supplies identity and profile
 props and handles the workspace action; this component never fetches account data.
+
+**While someone makes their card** (onboarding), three options turn it from a record into something being built, and each leaves the other uses of the card as they are:
+
+- `handle` is the person's `@handle` as a plain line under the name, in the muted ink, with no pill and no arrow. The name and the handle are two things.
+- `onPickPhoto` makes the picture a button. Without a photo it shows a plus where the initial would be: the photo is added on the card, in its place.
+- `building` gives the card motion: it rises a little and settles as it arrives (`--ohm-duration-rise`); a soft band of light crosses it once (`--ohm-duration-sweep`) whenever `changeKey` changes, as the name, handle, photo or colour change; a new photo eases in; the colour fades from one mark to the next. No other movement. Reduced motion keeps the card still.
 
 ## Rules
 

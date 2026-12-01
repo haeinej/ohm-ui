@@ -145,6 +145,8 @@
   --ohm-identity-shadow-contact: 0 2px 8px color-mix(in oklab, black 25%, transparent);
   /* the matt finish: flat colour, and only a faint light where the pointer is */
   --ohm-identity-matt-light: color-mix(in oklab, white 9%, transparent);
+  /* The band of light that crosses a card being made (DESIGN.md, Identity card). */
+  --ohm-identity-sweep: color-mix(in oklab, white 22%, transparent);
   --ohm-identity-matt-shadow-color: color-mix(in oklab, black 40%, transparent);
 
   /* ---- size ---- */
@@ -211,6 +213,8 @@
   --ohm-duration-open: 240ms;
   --ohm-duration-close: 160ms;
   --ohm-duration-expand: 300ms;
+  --ohm-duration-rise: 520ms;
+  --ohm-duration-sweep: 900ms;
   --ohm-ease-out: cubic-bezier(.23, 1, .32, 1);
   --ohm-ease-morph: cubic-bezier(.32, .72, 0, 1);
   --ohm-press-scale: .97;
@@ -275,5 +279,7 @@
     --ohm-duration-open: 1ms;
     --ohm-duration-close: 1ms;
     --ohm-duration-expand: 1ms;
+    --ohm-duration-rise: 1ms;
+    --ohm-duration-sweep: 1ms;
   }
 }

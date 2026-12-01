@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, PlusIcon } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/registry/ohm/ui/avatar';
 import { cn } from '@/registry/ohm/lib/cn';
 
@@ -105,11 +105,18 @@ export type IdentityCardProps = {
   finish?: 'glass' | 'matt';
   /** With the matt finish: the card's colour. Any mark carries the card's paper-light text. */
   color?: string | null;
+  /** Their `@handle`, as a plain line under the name: no pill, no arrow. */
+  handle?: string | null;
+  /** Makes the picture a button that adds or changes the photo; without one it shows a plus. */
+  onPickPhoto?: () => void;
+  /** Motion while the card is being made: it rises in, and light crosses it when `changeKey` changes. */
+  building?: boolean;
+  changeKey?: string | number;
   className?: string;
 };
 
 /** Fixed-size identity object. Apps supply data; no account or storage access lives here. */
-export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc, onOpenWorkspace, onOpen, finish = 'glass', color, className }: IdentityCardProps) {
+export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc, onOpenWorkspace, onOpen, finish = 'glass', color, handle, onPickPhoto, building = false, changeKey, className }: IdentityCardProps) {
   const card = useCardMotion();
   const initial = name.trim().charAt(0).toUpperCase();
   const matt = finish === 'matt';
@@ -123,7 +130,7 @@ export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc,
   // The pill is an edge, not a fill: its text keeps the name's leading edge, and a filled shape reaching past that edge reads as a mistake.
   const pillEdge = { boxShadow: `inset 0 0 0 1px ${onPaper ? 'var(--ohm-line)' : 'var(--ohm-identity-pill-hover)'}` };
 
-  return <div className={cn("w-(--ohm-identity-width) max-w-full flex-none [perspective:var(--ohm-identity-perspective)]", className)} style={onPaper ? { '--tx': '0', '--ty': '0' } as CSSProperties : material}>
+  return <div className={cn("w-(--ohm-identity-width) max-w-full flex-none [perspective:var(--ohm-identity-perspective)]", building && "ohm-card-rise", className)} style={onPaper ? { '--tx': '0', '--ty': '0' } as CSSProperties : material}>
     <section
       ref={card}
       data-identity-card={finish}
@@ -134,7 +141,8 @@ export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc,
         boxShadow: `calc(var(--tx) * var(--ohm-identity-shadow-x)) calc(var(--ohm-identity-shadow-y) + var(--ty) * var(--ohm-identity-shadow-drift)) var(--ohm-identity-shadow-blur) var(--ohm-identity-shadow-spread) ${matt ? 'var(--ohm-identity-matt-shadow-color)' : 'var(--ohm-identity-shadow-color)'}, var(--ohm-identity-shadow-contact)`,
       }}
     >
-      <div className="absolute inset-0 overflow-hidden rounded-3xl" style={{ background: matt ? color ?? 'var(--ohm-paper)' : 'var(--ohm-identity-base)', clipPath: 'inset(0 round var(--ohm-radius-sheet))' }}>
+      <div className="absolute inset-0 overflow-hidden rounded-3xl" style={{ background: matt ? color ?? 'var(--ohm-paper)' : 'var(--ohm-identity-base)', clipPath: 'inset(0 round var(--ohm-radius-sheet))',
+        ...(building ? { transition: 'background var(--ohm-duration-expand) var(--ohm-ease-out)' } : {}) }}>
         {matt
           // Matt: no glass and no sheen, only a faint light that sits where the pointer is.
           ? <span aria-hidden className="absolute inset-0" style={{
@@ -154,6 +162,10 @@ export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc,
             }} />
           </>}
 
+        {/* While the card is being made, a soft band of light crosses it each time something on it changes. */}
+        {building && <span key={changeKey} aria-hidden className="ohm-card-sweep pointer-events-none absolute -inset-y-1/4 left-0 w-1/3"
+          style={{ background: 'linear-gradient(90deg, transparent, var(--ohm-identity-sweep), transparent)' }} />}
+
         {/* The card itself opens the profile; what is written on it lies above that. */}
         {onOpen && <button type="button" aria-label={`Open ${name}'s profile`} onClick={onOpen}
           className="absolute inset-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/40" />}
@@ -161,20 +173,32 @@ export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc,
         {/* Identity. The leading edge sits a pill's inset further in, so the pill's own edge lands on the card's padding. */}
         <div className={cn("relative flex size-full flex-col justify-between p-3 ps-6 @min-[16rem]:p-4 @min-[16rem]:ps-7 @min-[23rem]:p-6 @min-[23rem]:ps-9", onOpen && "pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto")}>
           {/* A little lower than the padding, and a hair in: a circle set flush with the name's first letter looks further out than it is. */}
-          <Avatar className="ms-0.5 mt-2 size-8 @min-[16rem]:size-16 @min-[23rem]:size-24 after:hidden" style={{
-            transform: 'translate(calc(var(--tx) * 4px), calc(var(--ty) * 3px))',
-          }}>
-            <AvatarImage src={avatarSrc ?? undefined} alt="" referrerPolicy="no-referrer" />
-            <AvatarFallback className="bg-transparent">
-              <span className="flex size-full items-center justify-center rounded-full text-h1"
-                style={{ fontFamily: 'var(--ohm-font-serif)', background: onPaper ? 'var(--ohm-wash)' : 'var(--ohm-identity-initial-fill)', color: onPaper ? 'var(--ohm-ink)' : 'var(--ohm-identity-initial)' }}>
-                {initial}
-              </span>
-            </AvatarFallback>
-          </Avatar>
+          {(() => {
+            const picture = <Avatar className="ms-0.5 mt-2 size-8 @min-[16rem]:size-16 @min-[23rem]:size-24 after:hidden" style={{
+              transform: 'translate(calc(var(--tx) * 4px), calc(var(--ty) * 3px))',
+            }}>
+              <AvatarImage key={building ? avatarSrc ?? '' : undefined} className={cn(building && 'ohm-photo-in')} src={avatarSrc ?? undefined} alt="" referrerPolicy="no-referrer" />
+              <AvatarFallback className="bg-transparent">
+                <span className="flex size-full items-center justify-center rounded-full text-h1"
+                  style={{ fontFamily: 'var(--ohm-font-serif)', background: onPaper ? 'var(--ohm-wash)' : 'var(--ohm-identity-initial-fill)', color: onPaper ? 'var(--ohm-ink)' : 'var(--ohm-identity-initial)' }}>
+                  {onPickPhoto ? <PlusIcon aria-hidden className="size-1/3" /> : initial}
+                </span>
+              </AvatarFallback>
+            </Avatar>;
+            // The photo is added on the card, in its own place.
+            return onPickPhoto
+              ? <button type="button" onClick={onPickPhoto} aria-label="Add or change your photo"
+                  className="relative self-start rounded-full outline-none transition-transform duration-(--ohm-duration-press) active:scale-(--ohm-press-scale) focus-visible:ring-2 focus-visible:ring-ring/40">
+                  {picture}
+                </button>
+              : picture;
+          })()}
 
           <div className="flex min-w-0 flex-col gap-1 @min-[16rem]:gap-2 @min-[23rem]:gap-3">
-            <h2 className="truncate text-h2">{name}</h2>
+            <div className="flex min-w-0 flex-col">
+              <h2 className="truncate text-h2">{name}</h2>
+              {handle && <p className="truncate text-body text-muted-foreground">{handle}</p>}
+            </div>
             {address && (onOpenWorkspace
               ? <button type="button" onClick={onOpenWorkspace} className={`${pill} hover:bg-(--ohm-identity-pill-hover)`}
                   style={pillEdge} aria-label={`Open the workspace at ${address}`}>

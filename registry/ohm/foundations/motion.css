@@ -6,3 +6,13 @@
   .ohm-step-enter { transition:none; }
   @starting-style { .ohm-step-enter { opacity:1; transform:none; } }
 }
+
+/* The identity card while it is being made (DESIGN.md, Identity card): it rises in, light crosses
+   it when something changes, and a new photo eases in. Reduced motion keeps it still. */
+@keyframes ohm-card-rise { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes ohm-card-sweep { from { transform:translateX(-120%) skewX(-18deg); } to { transform:translateX(220%) skewX(-18deg); } }
+@keyframes ohm-photo-in { from { opacity:0; transform:scale(.86); } to { opacity:1; transform:none; } }
+.ohm-card-rise { animation:ohm-card-rise var(--ohm-duration-rise) var(--ohm-ease-out) both; }
+.ohm-card-sweep { animation:ohm-card-sweep var(--ohm-duration-sweep) var(--ohm-ease-out) both; }
+.ohm-photo-in { animation:ohm-photo-in var(--ohm-duration-open) var(--ohm-ease-out) both; }
+@media(prefers-reduced-motion:reduce) { .ohm-card-rise,.ohm-card-sweep,.ohm-photo-in { animation:none; } }
