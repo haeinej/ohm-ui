@@ -145,6 +145,10 @@
   --ohm-identity-shadow-contact: 0 2px 8px color-mix(in oklab, black 25%, transparent);
   /* the matt finish: flat colour, and only a faint light where the pointer is */
   --ohm-identity-matt-light: color-mix(in oklab, white 9%, transparent);
+  /* The card's corners and edge: rounder than a sheet, with a soft light along the top edge and
+     a soft shade along the bottom, so the card reads as wrapped rather than cut. */
+  --ohm-identity-radius: 34px;
+  --ohm-identity-edge: inset 0 1px 0 color-mix(in oklab, white 26%, transparent), inset 0 0 0 1px color-mix(in oklab, white 7%, transparent), inset 0 -1px 0 color-mix(in oklab, black 12%, transparent);
   /* The shade under the words when a picture is the card's background. */
   --ohm-identity-image-scrim: linear-gradient(to top, color-mix(in oklab, black 55%, transparent), color-mix(in oklab, black 8%, transparent) 55%, transparent);
   /* The band of light that crosses a card being made (DESIGN.md, Identity card). */

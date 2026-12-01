@@ -145,6 +145,7 @@ The signature look for everything ohm puts out into the world rather than into t
 A reusable identity object, independent of onboarding state. Its fixed default footprint is
 376 × 282 (4:3); it never grows to fill a parent. Below that width it fits the available space
 and keeps the ratio. The large avatar and bounded pointer tilt stay the same in both themes.
+Its corners are rounder than a sheet's (`--ohm-identity-radius`) and its edge is soft (`--ohm-identity-edge`): a faint light along the top, a faint shade along the bottom, so it reads as a wrapped card rather than a cut one.
 It has two finishes. **Glass** is the approved cloudy forest glass. **Matt** is flat colour with
 no sheen, only a faint light where the pointer is: the colour is the person's own [mark](#marks),
 and without one the card is paper with ink on it. Under the DID, a wallet's address reads the

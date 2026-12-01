@@ -137,13 +137,13 @@ export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc,
       ref={card}
       data-identity-card={finish}
       aria-label={`Identity card for ${name}`}
-      className="@container relative isolate aspect-(--ohm-identity-ratio) w-full overflow-hidden rounded-3xl text-left text-foreground will-change-transform"
+      className="@container relative isolate aspect-(--ohm-identity-ratio) w-full overflow-hidden rounded-(--ohm-identity-radius) text-left text-foreground will-change-transform"
       style={{
         transform: 'rotateX(calc(var(--ty) * var(--ohm-identity-tilt-x))) rotateY(calc(var(--tx) * var(--ohm-identity-tilt-y)))',
         boxShadow: `calc(var(--tx) * var(--ohm-identity-shadow-x)) calc(var(--ohm-identity-shadow-y) + var(--ty) * var(--ohm-identity-shadow-drift)) var(--ohm-identity-shadow-blur) var(--ohm-identity-shadow-spread) ${matt ? 'var(--ohm-identity-matt-shadow-color)' : 'var(--ohm-identity-shadow-color)'}, var(--ohm-identity-shadow-contact)`,
       }}
     >
-      <div className="absolute inset-0 overflow-hidden rounded-3xl" style={{ background: matt ? color ?? 'var(--ohm-paper)' : 'var(--ohm-identity-base)', clipPath: 'inset(0 round var(--ohm-radius-sheet))',
+      <div className="absolute inset-0 overflow-hidden rounded-(--ohm-identity-radius)" style={{ background: matt ? color ?? 'var(--ohm-paper)' : 'var(--ohm-identity-base)', clipPath: 'inset(0 round var(--ohm-identity-radius))',
         ...(building ? { transition: 'background var(--ohm-duration-expand) var(--ohm-ease-out)' } : {}) }}>
         {matt
           // Matt: no glass and no sheen, only a faint light that sits where the pointer is.
@@ -219,6 +219,8 @@ export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc,
         </div>
       </div>
 
+      {/* The soft edge, over everything on the card. */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-(--ohm-identity-radius)" style={{ boxShadow: 'var(--ohm-identity-edge)' }} />
     </section>
   </div>;
 }
