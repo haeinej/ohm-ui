@@ -105,6 +105,8 @@ export type IdentityCardProps = {
   finish?: 'glass' | 'matt';
   /** With the matt finish: the card's colour. Any mark carries the card's paper-light text. */
   color?: string | null;
+  /** With the matt finish: a picture of theirs as the card's background, in place of a colour. */
+  image?: string | null;
   /** Their `@handle`, as a plain line under the name: no pill, no arrow. */
   handle?: string | null;
   /** Makes the picture a button that adds or changes the photo; without one it shows a plus. */
@@ -116,12 +118,12 @@ export type IdentityCardProps = {
 };
 
 /** Fixed-size identity object. Apps supply data; no account or storage access lives here. */
-export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc, onOpenWorkspace, onOpen, finish = 'glass', color, handle, onPickPhoto, building = false, changeKey, className }: IdentityCardProps) {
+export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc, onOpenWorkspace, onOpen, finish = 'glass', color, image, handle, onPickPhoto, building = false, changeKey, className }: IdentityCardProps) {
   const card = useCardMotion();
   const initial = name.trim().charAt(0).toUpperCase();
   const matt = finish === 'matt';
-  // Matt paper with no colour is the page's own paper, so its words are the page's ink.
-  const onPaper = matt && !color;
+  // Matt paper with no colour (and no picture) is the page's own paper, so its words are the page's ink.
+  const onPaper = matt && !color && !image;
   const addressContent = <>
     <span className="truncate">{address}</span>
     <ArrowUpRight aria-hidden className="size-icon-sm shrink-0 opacity-70" />
@@ -145,9 +147,15 @@ export function IdentityCard({ did, wallet, name, address, avatarSrc, bannerSrc,
         ...(building ? { transition: 'background var(--ohm-duration-expand) var(--ohm-ease-out)' } : {}) }}>
         {matt
           // Matt: no glass and no sheen, only a faint light that sits where the pointer is.
-          ? <span aria-hidden className="absolute inset-0" style={{
+          ? <>
+            {image && <>
+              <img key={building ? image : undefined} className={cn('absolute inset-0 size-full object-cover', building && 'ohm-photo-in')} src={image} alt="" referrerPolicy="no-referrer" />
+              <span aria-hidden className="absolute inset-0" style={{ background: 'var(--ohm-identity-image-scrim)' }} />
+            </>}
+            <span aria-hidden className="absolute inset-0" style={{
               background: 'radial-gradient(120% 90% at calc(50% + var(--tx) * 45%) calc(35% + var(--ty) * 45%), var(--ohm-identity-matt-light), transparent 60%)',
             }} />
+          </>
           : <>
             {/* Under the glass: their banner if they have one, otherwise soft forest light */}
             {bannerSrc

@@ -156,6 +156,7 @@ props and handles the workspace action; this component never fetches account dat
 
 - `handle` is the person's `@handle` as a plain line under the name, in the muted ink, with no pill and no arrow. The name and the handle are two things.
 - `onPickPhoto` makes the picture a button. Without a photo it shows a plus where the initial would be: the photo is added on the card, in its place.
+- `image` (matt finish) puts the person's own picture behind the card instead of a colour: it covers the card, a soft shade rises from the bottom edge so the name stays readable, and the words take the paper-light ink, as on a mark.
 - `building` gives the card motion: it rises a little and settles as it arrives (`--ohm-duration-rise`); a soft band of light crosses it once (`--ohm-duration-sweep`) whenever `changeKey` changes, as the name, handle, photo or colour change; a new photo eases in; the colour fades from one mark to the next. No other movement. Reduced motion keeps the card still.
 
 ## Rules
